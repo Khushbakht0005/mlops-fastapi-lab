@@ -1,0 +1,6 @@
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+import joblib
+X, y = load_iris(return_X_y=True)
+joblib.dump(LogisticRegression(max_iter=500).fit(X, y), "model.pkl")
+print("model saved")
